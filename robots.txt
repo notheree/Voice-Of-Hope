@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Disallow private/legal pages from being indexed
+Disallow: /privacy
+
+# Sitemap location
+Sitemap: https://voicesofhopeoutreach.org/sitemap.xml

@@ -1,0 +1,17 @@
+{
+  "name": "Voices of Hope Outreach Foundation",
+  "short_name": "Voices of Hope",
+  "description": "Substance abuse prevention, mental health support, and community outreach in Chicago, IL.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0B2D6B",
+  "theme_color": "#0B2D6B",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
