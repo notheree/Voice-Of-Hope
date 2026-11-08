@@ -40,7 +40,7 @@
   <meta name="twitter:image:alt"   content="Voices of Hope volunteers engaged in community outreach">
 
   <!-- ═══ THEME ═══ -->
-  <meta name="theme-color" content="#0B2D6B">
+  <meta name="theme-color" content="#15191A">
 
   <!-- ═══ FONTS ═══ -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -133,7 +133,7 @@
   }
   </script>
 </head>
-<body>
+<body class="home-page">
 
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -162,19 +162,76 @@
 
       <nav class="site-nav" aria-label="Main navigation">
         <ul class="nav-list">
-          <li><a href="index.html"        class="nav-link">Home</a></li>
-          <li><a href="about.html"        class="nav-link">About Us</a></li>
-          <li><a href="programs.html"     class="nav-link">Programs</a></li>
-          <li><a href="get-involved.html" class="nav-link">Get Involved</a></li>
-          <li><a href="resources.html"    class="nav-link">Resources</a></li>
-          <li><a href="blog.html"         class="nav-link">Blog</a></li>
-          <li><a href="contact.html"      class="nav-link">Contact</a></li>
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+
+          <li class="nav-item has-dropdown">
+            <button class="nav-link nav-dropdown-toggle has-caret" type="button" aria-expanded="false" aria-controls="about-dropdown">
+              About Us
+            </button>
+            <ul class="dropdown-menu" id="about-dropdown">
+              <li><a href="about.html#story" class="dropdown-link">Our Story</a></li>
+              <li><a href="about.html#mission" class="dropdown-link">Mission and Vision</a></li>
+              <li><a href="about.html#leadership" class="dropdown-link">Leadership</a></li>
+              <li><a href="about.html#approach" class="dropdown-link">Our Approach</a></li>
+              <li><a href="about.html#impact" class="dropdown-link">Community Impact</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item has-dropdown">
+            <button class="nav-link nav-dropdown-toggle has-caret" type="button" aria-expanded="false" aria-controls="programs-dropdown">
+              Our Programs
+            </button>
+            <ul class="dropdown-menu" id="programs-dropdown">
+              <li><a href="programs.html#youth" class="dropdown-link">Youth Empowerment</a></li>
+              <li><a href="programs.html#substance" class="dropdown-link">Substance Abuse Prevention and Recovery</a></li>
+              <li><a href="programs.html#hiv" class="dropdown-link">HIV Awareness and Community Health</a></li>
+              <li><a href="programs.html#mental-health" class="dropdown-link">Mental Health and Wellness</a></li>
+              <li><a href="programs.html#community" class="dropdown-link">Community Outreach</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item has-dropdown">
+            <button class="nav-link nav-dropdown-toggle has-caret" type="button" aria-expanded="false" aria-controls="involved-dropdown">
+              Get Involved
+            </button>
+            <ul class="dropdown-menu" id="involved-dropdown">
+              <li><a href="get-involved.html#volunteer" class="dropdown-link">Volunteer</a></li>
+              <li><a href="get-involved.html#partner" class="dropdown-link">Become a Partner</a></li>
+              <li><a href="get-involved.html#mission" class="dropdown-link">Support Our Mission</a></li>
+              <li><a href="get-involved.html#donate" class="dropdown-link">Donate</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item has-dropdown">
+            <button class="nav-link nav-dropdown-toggle has-caret" type="button" aria-expanded="false" aria-controls="resources-dropdown">
+              Resources
+            </button>
+            <ul class="dropdown-menu" id="resources-dropdown">
+              <li><a href="resources.html#education" class="dropdown-link">Educational Resources</a></li>
+              <li><a href="resources.html#recovery" class="dropdown-link">Recovery Resources</a></li>
+              <li><a href="resources.html#community" class="dropdown-link">Community Support</a></li>
+              <li><a href="resources.html#faq" class="dropdown-link">Frequently Asked Questions</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item has-dropdown">
+            <button class="nav-link nav-dropdown-toggle has-caret" type="button" aria-expanded="false" aria-controls="stories-dropdown">
+              News and Stories
+            </button>
+            <ul class="dropdown-menu" id="stories-dropdown">
+              <li><a href="blog.html#latest" class="dropdown-link">Latest News</a></li>
+              <li><a href="blog.html#stories" class="dropdown-link">Community Stories</a></li>
+              <li><a href="blog.html" class="dropdown-link">Blog</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
         <a href="resources.html#crisis" class="btn btn-emergency">
-          <i class="fa-solid fa-phone-volume" aria-hidden="true"></i> Get Help Now
+          <i class="fa-solid fa-phone-volume" aria-hidden="true"></i> Get Support
         </a>
         <button class="hamburger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu">
           <span></span><span></span><span></span>
@@ -183,17 +240,78 @@
     </div>
 
     <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-      <ul class="mobile-nav-list">
-        <li><a href="index.html"        class="mobile-nav-link">Home</a></li>
-        <li><a href="about.html"        class="mobile-nav-link">About Us</a></li>
-        <li><a href="programs.html"     class="mobile-nav-link">Programs</a></li>
-        <li><a href="get-involved.html" class="mobile-nav-link">Get Involved</a></li>
-        <li><a href="resources.html"    class="mobile-nav-link">Resources</a></li>
-        <li><a href="blog.html"         class="mobile-nav-link">Blog</a></li>
-        <li><a href="contact.html"      class="mobile-nav-link">Contact</a></li>
-      </ul>
+      <div class="mobile-nav-accordion">
+        <div class="mobile-nav-section">
+          <a href="index.html" class="mobile-nav-link">Home</a>
+        </div>
+
+        <div class="mobile-nav-section">
+          <button class="mobile-accordion-button" type="button" aria-expanded="false">
+            About Us <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="mobile-accordion-panel">
+            <a href="about.html#story" class="mobile-subnav-link">Our Story</a>
+            <a href="about.html#mission" class="mobile-subnav-link">Mission and Vision</a>
+            <a href="about.html#leadership" class="mobile-subnav-link">Leadership</a>
+            <a href="about.html#approach" class="mobile-subnav-link">Our Approach</a>
+            <a href="about.html#impact" class="mobile-subnav-link">Community Impact</a>
+          </div>
+        </div>
+
+        <div class="mobile-nav-section">
+          <button class="mobile-accordion-button" type="button" aria-expanded="false">
+            Our Programs <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="mobile-accordion-panel">
+            <a href="programs.html#youth" class="mobile-subnav-link">Youth Empowerment</a>
+            <a href="programs.html#substance" class="mobile-subnav-link">Substance Abuse Prevention and Recovery</a>
+            <a href="programs.html#hiv" class="mobile-subnav-link">HIV Awareness and Community Health</a>
+            <a href="programs.html#mental-health" class="mobile-subnav-link">Mental Health and Wellness</a>
+            <a href="programs.html#community" class="mobile-subnav-link">Community Outreach</a>
+          </div>
+        </div>
+
+        <div class="mobile-nav-section">
+          <button class="mobile-accordion-button" type="button" aria-expanded="false">
+            Get Involved <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="mobile-accordion-panel">
+            <a href="get-involved.html#volunteer" class="mobile-subnav-link">Volunteer</a>
+            <a href="get-involved.html#partner" class="mobile-subnav-link">Become a Partner</a>
+            <a href="get-involved.html#mission" class="mobile-subnav-link">Support Our Mission</a>
+            <a href="get-involved.html#donate" class="mobile-subnav-link">Donate</a>
+          </div>
+        </div>
+
+        <div class="mobile-nav-section">
+          <button class="mobile-accordion-button" type="button" aria-expanded="false">
+            Resources <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="mobile-accordion-panel">
+            <a href="resources.html#education" class="mobile-subnav-link">Educational Resources</a>
+            <a href="resources.html#recovery" class="mobile-subnav-link">Recovery Resources</a>
+            <a href="resources.html#community" class="mobile-subnav-link">Community Support</a>
+            <a href="resources.html#faq" class="mobile-subnav-link">Frequently Asked Questions</a>
+          </div>
+        </div>
+
+        <div class="mobile-nav-section">
+          <button class="mobile-accordion-button" type="button" aria-expanded="false">
+            News and Stories <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="mobile-accordion-panel">
+            <a href="blog.html#latest" class="mobile-subnav-link">Latest News</a>
+            <a href="blog.html#stories" class="mobile-subnav-link">Community Stories</a>
+            <a href="blog.html" class="mobile-subnav-link">Blog</a>
+          </div>
+        </div>
+
+        <div class="mobile-nav-section">
+          <a href="contact.html" class="mobile-nav-link">Contact</a>
+        </div>
+      </div>
       <a href="resources.html#crisis" class="btn btn-secondary">
-        <i class="fa-solid fa-phone-volume" aria-hidden="true"></i> Get Help Now
+        <i class="fa-solid fa-phone-volume" aria-hidden="true"></i> Get Support
       </a>
     </div>
   </header>
@@ -202,32 +320,34 @@
 
     <!-- ═══════════════════════ HERO ════════════════════════ -->
     <section class="hero" aria-label="Welcome to Voices of Hope">
-      <img class="hero-bg-img" src="https://images.pexels.com/photos/3280130/pexels-photo-3280130.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="" loading="eager">
+      <img class="hero-bg-img" src="https://images.pexels.com/photos/3280130/pexels-photo-3280130.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="" loading="eager" fetchpriority="high">
       <div class="hero-bg-gradient" aria-hidden="true"></div>
+      <div class="hero-sheen" aria-hidden="true"></div>
 
-      <div class="container">
+      <div class="container hero-inner">
         <div class="hero-content fade-up">
-          <span class="hero-eyebrow">Healing Hearts. Restoring Lives.</span>
+          <span class="hero-eyebrow">Community-led care. Lasting change.</span>
           <h1 class="hero-headline">
-            You Are More Than<br>
-            Your Struggles.<br>
-            <span class="accent">Recovery Is Possible.</span>
+            Together, We Can<br>
+            <span class="accent">Change Lives.</span>
           </h1>
           <p class="hero-subheadline">
-            We provide compassionate support, rehabilitation services, and a safe environment
-            for individuals seeking freedom from addiction and unhealthy habits.
-            You don't have to face this alone.
+            Creating opportunities, restoring hope and empowering individuals and communities to build brighter futures.
           </p>
           <div class="hero-actions">
-            <a href="get-involved.html#donate" class="btn btn-gold btn-lg">
-              <i class="fa-solid fa-heart" aria-hidden="true"></i> Donate Now
+            <a href="about.html" class="btn btn-gold btn-lg">
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Discover Our Mission
             </a>
             <a href="resources.html#crisis" class="btn btn-secondary btn-lg">
-              <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Get Help
+              <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Find Support
             </a>
-            <a href="get-involved.html#volunteer" class="btn btn-outline-white btn-lg">
-              <i class="fa-solid fa-people-group" aria-hidden="true"></i> Volunteer
-            </a>
+          </div>
+        </div>
+
+        <div class="hero-aside fade-up delay-1" aria-label="Voices of Hope snapshot">
+          <div class="hero-side-panel">
+            <p class="hero-side-kicker">Building brighter futures</p>
+            <p class="hero-side-copy">We walk alongside individuals and families as they move from crisis to stability, healing and renewed purpose.</p>
           </div>
         </div>
       </div>
@@ -235,21 +355,38 @@
       <div class="hero-tagline-bar" aria-hidden="true">
         <div class="container">
           <div class="hero-tagline-inner">
-            <span class="hero-tagline-item">
-              <i class="fa-solid fa-heart-pulse"></i> Compassionate Support
-            </span>
+            <span class="hero-tagline-item"><i class="fa-solid fa-heart-pulse"></i> Compassionate care</span>
             <span class="hero-tagline-sep" aria-hidden="true">|</span>
-            <span class="hero-tagline-item">
-              <i class="fa-solid fa-seedling"></i> Rehabilitation Programs
-            </span>
+            <span class="hero-tagline-item"><i class="fa-solid fa-seedling"></i> Recovery pathways</span>
             <span class="hero-tagline-sep" aria-hidden="true">|</span>
-            <span class="hero-tagline-item">
-              <i class="fa-solid fa-users"></i> Community Reintegration
-            </span>
-            <span class="hero-tagline-sep" aria-hidden="true">|</span>
-            <span class="hero-tagline-item">
-              <i class="fa-solid fa-sun"></i> Hope. Growth. A New Beginning.
-            </span>
+            <span class="hero-tagline-item"><i class="fa-solid fa-users"></i> Community connection</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-showcase" aria-labelledby="story-heading">
+      <div class="container story-grid">
+        <div class="story-copy fade-left">
+          <span class="section-eyebrow">Every story matters</span>
+          <h2 id="story-heading">Every Story Matters. Every Voice Deserves to Be Heard.</h2>
+          <p>Voices of Hope exists to meet people with dignity, practical support and genuine encouragement. We walk alongside youth, families and neighbours as they navigate recovery, resilience and renewed purpose.</p>
+          <p>Through compassionate outreach, education and community care, we help people build stronger futures rooted in hope, stability and connection.</p>
+          <div class="story-actions">
+            <a href="about.html" class="btn btn-primary">Learn About Us</a>
+          </div>
+        </div>
+
+        <div class="story-photo-stack fade-right" aria-label="Voices of Hope community support">
+          <div class="story-photo story-photo-main">
+            <img src="https://images.pexels.com/photos/6646967/pexels-photo-6646967.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Community volunteers and families supporting one another outdoors" loading="lazy">
+          </div>
+          <div class="story-photo story-photo-side">
+            <img src="https://images.pexels.com/photos/6694543/pexels-photo-6694543.jpeg?auto=compress&cs=tinysrgb&w=900" alt="People sharing encouragement in a community setting" loading="lazy">
+          </div>
+          <div class="story-badge">
+            <span class="story-badge-label">Helping families</span>
+            <strong>build brighter futures</strong>
           </div>
         </div>
       </div>
@@ -326,94 +463,99 @@
           </p>
         </div>
 
-        <div class="programs-grid">
-          <article class="program-card fade-up">
-            <div class="program-card-img-strip">
-              <img src="https://images.pexels.com/photos/9090746/pexels-photo-9090746.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy" aria-hidden="true">
+        <div class="program-showcase">
+          <article class="program-feature program-feature--wide fade-up">
+            <div class="program-feature-media">
+              <img src="https://images.pexels.com/photos/9090746/pexels-photo-9090746.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Youth in a community empowerment setting" loading="lazy">
             </div>
-            <div class="program-card-num" aria-hidden="true">01</div>
-            <h3 class="program-card-title">Youth Empowerment Program</h3>
-            <p class="program-card-text">
-              Mentorship, leadership training, life skills education, and wellness support for
-              youth and young adults to encourage positive decision-making and personal growth.
-            </p>
-            <a href="programs.html#youth" class="program-card-link">
-              Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </a>
+            <div class="program-feature-body">
+              <span class="program-feature-number" aria-hidden="true">01</span>
+              <h3 class="program-feature-title">Youth Empowerment Program</h3>
+              <p class="program-feature-text">
+                Mentorship, leadership training, life skills education, and wellness support for youth and young adults to encourage positive decision-making and personal growth.
+              </p>
+              <a href="programs.html#youth" class="program-feature-link">
+                Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
           </article>
 
-          <article class="program-card fade-up delay-1">
-            <div class="program-card-img-strip">
-              <img src="https://images.pexels.com/photos/6340700/pexels-photo-6340700.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy" aria-hidden="true">
+          <article class="program-feature fade-up delay-1">
+            <div class="program-feature-media program-feature-media--compact">
+              <img src="https://images.pexels.com/photos/6340700/pexels-photo-6340700.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Hands joining together in a recovery support setting" loading="lazy">
             </div>
-            <div class="program-card-num" aria-hidden="true">02</div>
-            <h3 class="program-card-title">Substance Abuse Prevention &amp; Recovery</h3>
-            <p class="program-card-text">
-              Community education, support groups, prevention workshops, and referrals to
-              individuals and families affected by substance use and addiction.
-            </p>
-            <a href="programs.html#substance" class="program-card-link">
-              Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </a>
+            <div class="program-feature-body">
+              <span class="program-feature-number" aria-hidden="true">02</span>
+              <h3 class="program-feature-title">Substance Abuse Prevention &amp; Recovery</h3>
+              <p class="program-feature-text">
+                Community education, support groups, prevention workshops, and referrals for individuals and families affected by substance use and addiction.
+              </p>
+              <a href="programs.html#substance" class="program-feature-link">
+                Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
           </article>
 
-          <article class="program-card fade-up delay-2">
-            <div class="program-card-img-strip">
-              <img src="https://images.pexels.com/photos/5871515/pexels-photo-5871515.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy" aria-hidden="true">
+          <article class="program-feature fade-up delay-2">
+            <div class="program-feature-media program-feature-media--compact">
+              <img src="https://images.pexels.com/photos/5871515/pexels-photo-5871515.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Community health outreach and awareness support" loading="lazy">
             </div>
-            <div class="program-card-num" aria-hidden="true">03</div>
-            <h3 class="program-card-title">HIV Awareness &amp; Community Health</h3>
-            <p class="program-card-text">
-              HIV awareness, prevention education, stigma reduction, and access to community
-              health resources through outreach and educational events.
-            </p>
-            <a href="programs.html#hiv" class="program-card-link">
-              Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </a>
+            <div class="program-feature-body">
+              <span class="program-feature-number" aria-hidden="true">03</span>
+              <h3 class="program-feature-title">HIV Awareness &amp; Community Health</h3>
+              <p class="program-feature-text">
+                HIV awareness, prevention education, stigma reduction, and access to community health resources through outreach and educational events.
+              </p>
+              <a href="programs.html#hiv" class="program-feature-link">
+                Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
           </article>
 
-          <article class="program-card fade-up delay-1">
-            <div class="program-card-img-strip">
-              <img src="https://images.pexels.com/photos/3830752/pexels-photo-3830752.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy" aria-hidden="true">
+          <article class="program-feature program-feature--wide fade-up delay-1">
+            <div class="program-feature-media">
+              <img src="https://images.pexels.com/photos/3830752/pexels-photo-3830752.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="People engaging in wellness and support activities" loading="lazy">
             </div>
-            <div class="program-card-num" aria-hidden="true">04</div>
-            <h3 class="program-card-title">Mental Health &amp; Wellness Initiative</h3>
-            <p class="program-card-text">
-              Mental health awareness education, coping strategies, trauma-informed support,
-              and community engagement activities promoting emotional wellness.
-            </p>
-            <a href="programs.html#mental-health" class="program-card-link">
-              Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </a>
+            <div class="program-feature-body">
+              <span class="program-feature-number" aria-hidden="true">04</span>
+              <h3 class="program-feature-title">Mental Health &amp; Wellness Initiative</h3>
+              <p class="program-feature-text">
+                Mental health awareness education, coping strategies, trauma-informed support, and community engagement activities promoting emotional wellness.
+              </p>
+              <a href="programs.html#mental-health" class="program-feature-link">
+                Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
           </article>
 
-          <article class="program-card fade-up delay-2">
-            <div class="program-card-img-strip">
-              <img src="https://images.pexels.com/photos/6646918/pexels-photo-6646918.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy" aria-hidden="true">
+          <article class="program-feature fade-up delay-2">
+            <div class="program-feature-media program-feature-media--compact">
+              <img src="https://images.pexels.com/photos/6646918/pexels-photo-6646918.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Community outreach and resource connection" loading="lazy">
             </div>
-            <div class="program-card-num" aria-hidden="true">05</div>
-            <h3 class="program-card-title">Community Outreach &amp; Resource Connection</h3>
-            <p class="program-card-text">
-              Regular outreach events connecting underserved populations with healthcare
-              information, counseling resources, educational support, and wellness services.
-            </p>
-            <a href="programs.html#community" class="program-card-link">
-              Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </a>
+            <div class="program-feature-body">
+              <span class="program-feature-number" aria-hidden="true">05</span>
+              <h3 class="program-feature-title">Community Outreach &amp; Resource Connection</h3>
+              <p class="program-feature-text">
+                Regular outreach events connecting underserved populations with healthcare information, counseling resources, educational support, and wellness services.
+              </p>
+              <a href="programs.html#community" class="program-feature-link">
+                Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
           </article>
 
-          <!-- CTA card -->
-          <div class="program-card fade-up delay-3" style="background:var(--vhof-navy);border-color:transparent;">
-            <div class="program-card-num" style="color:rgba(255,255,255,0.12)" aria-hidden="true">→</div>
-            <h3 class="program-card-title" style="color:#fff;">Ready to get support?</h3>
-            <p class="program-card-text" style="color:rgba(255,255,255,0.75);">
-              Our team is here for you. Reach out today to learn how we can support you or
-              someone you love on the path to recovery.
-            </p>
-            <a href="resources.html#crisis" class="btn btn-gold btn-sm">
-              <i class="fa-solid fa-phone-volume" aria-hidden="true"></i> Get Help Now
-            </a>
-          </div>
+          <article class="program-feature program-feature--cta fade-up delay-3">
+            <div class="program-feature-body">
+              <span class="program-feature-number program-feature-number--light" aria-hidden="true">→</span>
+              <h3 class="program-feature-title program-feature-title--light">Ready to get support?</h3>
+              <p class="program-feature-text program-feature-text--light">
+                Our team is here for you. Reach out today to learn how we can support you or someone you love on the path to recovery.
+              </p>
+              <a href="resources.html#crisis" class="btn btn-gold btn-sm">
+                <i class="fa-solid fa-phone-volume" aria-hidden="true"></i> Get Help Now
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -632,10 +774,9 @@
             All donations are tax-deductible to the fullest extent permitted by law.
           </p>
           <nav class="social-links" aria-label="Social media">
-            <a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
-            <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
-            <a href="#" class="social-link" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
-            <a href="#" class="social-link" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+            <a href="https://www.facebook.com/voicesofhopeoutreach" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/voicesofhopeoutreach" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a href="https://x.com/voicesofhopefdn" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X / Twitter"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
           </nav>
         </div>
 
@@ -700,8 +841,9 @@
         </p>
         <nav class="footer-legal" aria-label="Legal links">
           <a href="privacy.html"       class="footer-legal-link">Privacy Policy</a>
-          <a href="privacy.html#terms" class="footer-legal-link">Terms of Use</a>
-          <a href="contact.html"       class="footer-legal-link">Accessibility</a>
+          <a href="cookie-policy.html" class="footer-legal-link">Cookie Policy</a>
+          <a href="terms.html"         class="footer-legal-link">Terms of Use</a>
+          <a href="accessibility.html" class="footer-legal-link">Accessibility</a>
         </nav>
       </div>
     </div>
@@ -713,6 +855,50 @@
       <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
       <span class="label">Get Help Now</span>
     </a>
+  </div>
+
+  <button class="back-to-top" type="button" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <div class="chat-widget" id="chat-widget">
+    <div class="chat-panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="hope-chat-title" aria-describedby="chat-disclaimer" aria-hidden="true" inert>
+      <div class="chat-header">
+        <div class="chat-brand">
+          <span class="chat-avatar" aria-hidden="true">HOPE</span>
+          <div>
+            <p class="chat-label">Virtual assistant</p>
+            <h3 id="hope-chat-title">HOPE</h3>
+            <p class="chat-disclaimer" id="chat-disclaimer">Automated assistant, not monitored in real time. For immediate danger, call 911.</p>
+          </div>
+        </div>
+        <button class="chat-close" type="button" aria-label="Close chat">×</button>
+      </div>
+
+      <div class="chat-thread" id="chat-thread" role="log" aria-label="HOPE conversation" aria-live="polite" aria-relevant="additions" tabindex="0">
+        <div class="chat-message bot">
+          Hello, welcome to Voices of Hope. I'm Hope, your virtual assistant. I'm here to help you explore our programmes, discover useful resources and learn more about how we support our community. How can I help you today?
+        </div>
+      </div>
+
+      <div class="chat-suggestions" role="group" aria-label="Suggested questions">
+        <button class="chat-suggestion" type="button" data-question="What is Voices of Hope?">What is Voices of Hope?</button>
+        <button class="chat-suggestion" type="button" data-question="What programmes do you offer?">What programmes do you offer?</button>
+        <button class="chat-suggestion" type="button" data-question="How can I get involved?">How can I get involved?</button>
+        <button class="chat-suggestion" type="button" data-question="Where can I find support?">Where can I find support?</button>
+      </div>
+
+      <form class="chat-form" id="chat-form">
+        <label class="sr-only" for="chat-input">Type your message</label>
+        <input id="chat-input" type="text" maxlength="280" autocomplete="off" enterkeyhint="send" placeholder="Ask HOPE about programs, support or contact...">
+        <button class="chat-send" type="submit" aria-label="Send message">Send</button>
+      </form>
+    </div>
+
+    <button class="chat-launcher" type="button" aria-label="Open HOPE chat assistant" aria-controls="chat-panel" aria-expanded="false">
+      <span class="chat-launcher-icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+      <span class="chat-launcher-text">HOPE</span>
+    </button>
   </div>
 
   <script src="js/main.js"></script>

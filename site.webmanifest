@@ -4,8 +4,8 @@
   "description": "Substance abuse prevention, mental health support, and community outreach in Chicago, IL.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0B2D6B",
-  "theme_color": "#0B2D6B",
+  "background_color": "#173E2F",
+  "theme_color": "#173E2F",
   "icons": [
     {
       "src": "favicon.svg",
