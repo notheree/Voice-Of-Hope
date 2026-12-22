@@ -1,0 +1,2 @@
+# Send the Netlify address to the real domain. Preview links are not affected.
+https://vohofimpact.netlify.app/*  https://vohofimpact.org/:splat  301!

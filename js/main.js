@@ -29,19 +29,24 @@ document.body.classList.add('is-ready');
   var footer = document.querySelector('.site-footer');
   if (!floatingHelp || !footer || !('IntersectionObserver' in window)) return;
 
+  // On phones the button is part of a fixed bar that never covers the footer, so it must stay usable.
+  var bar = window.matchMedia('(max-width: 768px), (max-height: 500px)');
+  var footerVisible = false;
+
+  function update() {
+    var hide = footerVisible && !bar.matches;
+    floatingHelp.classList.toggle('is-obscured', hide);
+    floatingHelp.toggleAttribute('inert', hide);
+    if (hide) floatingHelp.setAttribute('aria-hidden', 'true');
+    else floatingHelp.removeAttribute('aria-hidden');
+  }
+
   var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      var footerVisible = entry.isIntersecting;
-      floatingHelp.classList.toggle('is-obscured', footerVisible);
-      floatingHelp.setAttribute('aria-hidden', String(footerVisible));
-      if (footerVisible) {
-        floatingHelp.setAttribute('inert', '');
-      } else {
-        floatingHelp.removeAttribute('inert');
-      }
-    });
+    footerVisible = entries[entries.length - 1].isIntersecting;
+    update();
   });
 
+  window.addEventListener('resize', update);
   observer.observe(footer);
 }());
 
