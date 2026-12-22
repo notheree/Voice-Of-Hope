@@ -1,5 +1,5 @@
 /* ============================================================
-   VOICES OF HOPE OUTREACH FOUNDATION — main.js
+   VOHOF IMPACT — main.js
    All interactive behaviour for the static site.
    ============================================================ */
 
@@ -645,11 +645,11 @@ document.body.classList.add('is-ready');
     }
 
     if (/(hello|hi|hey|good morning|good afternoon)/.test(text)) {
-      return 'Hello, welcome to Voices of Hope. I can help with our programmes, community support, ways to volunteer and how to get in touch.';
+      return 'Hello, welcome to VOHOF Impact. I can help with our programmes, community support, ways to volunteer and how to get in touch.';
     }
 
-    if (/(what is voices of hope|who are you|about voices of hope|what do you do)/.test(text)) {
-      return 'Voices of Hope Outreach Foundation is a community-led organisation supporting people and families through recovery, mental health education, youth empowerment, HIV awareness and outreach. We focus on practical support, hope and long-term connection.';
+    if (/(what is (vohof|voices of hope)|who are you|about (vohof|voices of hope)|what do you do)/.test(text)) {
+      return 'VOHOF Impact, the Voices of Hope Outreach Foundation, is a community-led organisation supporting people and families through recovery, mental health education, youth empowerment, HIV awareness and outreach. We focus on practical support, hope and long-term connection.';
     }
 
     if (/(program|programme|service|what programmes|what programs|offer)/.test(text)) {
@@ -681,7 +681,7 @@ document.body.classList.add('is-ready');
     }
 
     if (/(contact|email|phone|team|reach out)/.test(text)) {
-      return 'You can reach the Voices of Hope team through the contact page on this site or by email at info@voicesofhopeoutreach.org. For urgent support, please use the crisis resource links provided on the Resources page.';
+      return 'You can reach the VOHOF Impact team through the contact page on this site or by email at info@vohofimpact.org. For urgent support, please use the crisis resource links provided on the Resources page.';
     }
 
     if (/(medical|diagnose|medication|treatment)/.test(text)) {
