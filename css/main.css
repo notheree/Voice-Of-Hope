@@ -1299,14 +1299,14 @@ em { font-style: italic; }
   align-items: center;
   gap: var(--space-2);
   font-size: var(--text-sm);
-  color: rgba(255,255,255,0.55);
+  color: rgba(255,255,255,0.72);
   margin-top: var(--space-6);
   position: relative;
   z-index: 1;
 }
 
 .breadcrumb a {
-  color: rgba(255,255,255,0.55);
+  color: rgba(255,255,255,0.72);
   text-decoration: none;
   transition: color var(--t-fast);
 }
@@ -2268,7 +2268,7 @@ em { font-style: italic; }
 
 .contact-item-label {
   font-size: var(--text-xs);
-  color: rgba(255,255,255,0.5);
+  color: rgba(255,255,255,0.72);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   display: block;
@@ -2383,7 +2383,7 @@ em { font-style: italic; }
 
 .footer-org {
   font-size: var(--text-xs);
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.72);
   line-height: 1.55;
   max-width: 36ch;
 }
@@ -2469,7 +2469,7 @@ em { font-style: italic; }
 
 .footer-copyright {
   font-size: var(--text-xs);
-  color: rgba(255,255,255,0.38);
+  color: rgba(255,255,255,0.72);
 }
 
 .footer-legal {
@@ -2480,7 +2480,7 @@ em { font-style: italic; }
 
 .footer-legal-link {
   font-size: var(--text-xs);
-  color: rgba(255,255,255,0.38);
+  color: rgba(255,255,255,0.72);
   text-decoration: none;
   transition: color var(--t-fast);
 }
@@ -4051,3 +4051,23 @@ body.mobile-menu-open {
 .section-eyebrow--white { color: var(--vohof-gold); }
 
 .form-unavailable .btn { max-width: 100%; margin-bottom: var(--space-2); text-decoration: none; }
+
+.chat-crisis { display: flex; gap: 8px; padding: 12px; }
+.chat-crisis-link { flex: 1; padding: 12px 4px; border-radius: 6px; background: var(--vohof-error); color: #fff; font-size: var(--text-sm); font-weight: 700; text-align: center; text-decoration: none; }
+
+/* Links inside sentences need more than color to stand out. */
+.footer-org a, .hotline-desc a, main p > span a { text-decoration: underline; text-underline-offset: 2px; }
+.footer-org a { display: inline-block; padding: 4px 0; }
+
+/* Phones: keep the crisis button clear of the chat button. */
+@media (max-width: 768px) {
+  .floating-help { left: var(--space-4); right: auto; bottom: var(--space-6); }
+  .floating-help-btn { width: auto; padding: 0 var(--space-4); font-size: var(--text-sm); }
+  .floating-help-btn span.label { display: inline; }
+  .back-to-top { bottom: calc(var(--space-6) + 76px); }
+}
+
+/* Computers: keep the arrow above the crisis button. */
+@media (min-width: 769px) {
+  .back-to-top { bottom: calc(var(--space-6) + 134px); }
+}
