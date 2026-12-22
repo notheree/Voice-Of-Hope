@@ -4049,3 +4049,5 @@ body.mobile-menu-open {
 .home-page .site-header.scrolled .header-actions .btn-emergency { color: #17191A; }
 .program-feature-number { color: #8A6116; }
 .section-eyebrow--white { color: var(--vohof-gold); }
+
+.form-unavailable .btn { max-width: 100%; margin-bottom: var(--space-2); text-decoration: none; }
