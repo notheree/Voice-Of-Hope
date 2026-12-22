@@ -1,8 +1,6 @@
 User-agent: *
 Allow: /
 
-# Disallow private/legal pages from being indexed
-Disallow: /privacy
 
 # Sitemap location
 Sitemap: https://vohofimpact.org/sitemap.xml

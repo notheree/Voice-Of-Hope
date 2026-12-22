@@ -2381,7 +2381,7 @@ em { font-style: italic; }
   max-width: 38ch;
 }
 
-.footer-501c3 {
+.footer-org {
   font-size: var(--text-xs);
   color: rgba(255,255,255,0.35);
   line-height: 1.55;
