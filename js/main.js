@@ -641,6 +641,8 @@ document.body.classList.add('is-ready');
   var CRISIS_REPLY = 'If you or someone else is in danger, has overdosed, or may not be safe, call 911 now. If you are thinking about suicide or need to talk to someone, call or text 988 at any time. It is free. This chat is automated and nobody is reading it.';
 
   function addCrisisLinks() {
+    // Make room so the call buttons are visible on small screens.
+    if (suggestions.length) suggestions[0].parentNode.style.display = 'none';
     var row = document.createElement('div');
     row.className = 'chat-message bot';
     [['tel:911', 'Call 911'], ['tel:988', 'Call 988'], ['sms:988', 'Text 988']].forEach(function (item) {

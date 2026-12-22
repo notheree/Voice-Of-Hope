@@ -4065,3 +4065,8 @@ body.mobile-menu-open {
   .floating-help-btn span.label { display: inline; }
   .back-to-top { bottom: calc(var(--space-6) + 76px); }
 }
+
+/* Computers: keep the arrow above the crisis button. */
+@media (min-width: 769px) {
+  .back-to-top { bottom: calc(var(--space-6) + 134px); }
+}
