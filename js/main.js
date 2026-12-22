@@ -637,14 +637,40 @@ document.body.classList.add('is-ready');
     thread.scrollTop = thread.scrollHeight;
   }
 
+  var CRISIS = /suicid|self.?harm|kill(ing)? (myself|me|himself|herself|themsel\w+|him|her|them)|(hurt|harm|cut)(ting|ing)? (me|myself|himself|herself|themsel\w+)\b|end(ing)? (it|it all|my life|his life|her life|their life)\b|(want|wants|wanted|wanna|going|ready) to die|wanna die|don'?t want to (live|be here|be alive|exist)|can'?t go on|no reason to live|better off (dead|without me)|(take|taking) my (own )?life|overdos|\bo\.?d\.?'?(ed|ing)?\b|too many pills|not breathing|can'?t breathe|unconscious|unresponsive|passed out|won'?t wake|emergency|\bdanger|\b911\b|\b988\b|\bcrisis\b|hotline|help (me )?(right )?now|need help|help me( please)?[.!?]*$|violen|abus(ing|es|ed) me|(hit|hits|hitting|beat|beats|beating|chok\w+) me|\brap(e|ed|ist)\b|attacked|assault|unsafe|not safe/;
+  var CRISIS_REPLY = 'If you or someone else is in danger, has overdosed, or may not be safe, call 911 now. If you are thinking about suicide or need to talk to someone, call or text 988 at any time. It is free. This chat is automated and nobody is reading it.';
+
+  function addCrisisLinks() {
+    var row = document.createElement('div');
+    row.className = 'chat-message bot';
+    [['tel:911', 'Call 911'], ['tel:988', 'Call 988'], ['sms:988', 'Text 988']].forEach(function (item) {
+      var link = document.createElement('a');
+      link.href = item[0];
+      link.textContent = item[1];
+      link.className = 'chat-crisis-link';
+      row.appendChild(link);
+    });
+    thread.appendChild(row);
+    thread.scrollTop = thread.scrollHeight;
+  }
+
   function getReply(query) {
-    var text = (query || '').toLowerCase();
+    var text = (query || '').toLowerCase().replace(/[\u2018\u2019]/g, "'");
 
     if (!text.trim()) {
       return 'I can help with our programmes, support services, community resources and contact details. What would you like to know?';
     }
 
-    if (/(hello|hi|hey|good morning|good afternoon)/.test(text)) {
+    // Safety first: this check must stay above every other reply.
+    if (CRISIS.test(text)) {
+      return CRISIS_REPLY;
+    }
+
+    if (/(medical|diagnose|medication|treatment|dose|dosage|symptom)/.test(text)) {
+      return 'I can share general information and point you toward appropriate community resources, but I am not a clinician and I cannot diagnose conditions or recommend medication. For medical or mental health concerns, please contact a qualified professional or emergency service.';
+    }
+
+    if (/\b(hello|hi|hey|good morning|good afternoon)\b/.test(text)) {
       return 'Hello, welcome to VOHOF Impact. I can help with our programmes, community support, ways to volunteer and how to get in touch.';
     }
 
@@ -661,7 +687,7 @@ document.body.classList.add('is-ready');
     }
 
     if (/(substance|recovery|addiction|abuse)/.test(text)) {
-      return 'Our prevention and recovery support focuses on education, community care, practical resources and compassionate referral pathways for individuals and families affected by substance use.';
+      return 'Our prevention and recovery support focuses on education, community care, and information about local services for individuals and families affected by substance use.';
     }
 
     if (/(hiv|health|awareness)/.test(text)) {
@@ -673,7 +699,7 @@ document.body.classList.add('is-ready');
     }
 
     if (/(volunteer|partner|donate|get involved|support our mission)/.test(text)) {
-      return 'You can get involved by volunteering, becoming a partner, or supporting our mission through outreach and community initiatives. We also welcome conversations about donations and collaboration.';
+      return 'You can get involved by volunteering, becoming a partner, or joining our outreach work. This website does not ask for or collect donations.';
     }
 
     if (/(support|where can i find support|crisis|hotline|help now|need help)/.test(text)) {
@@ -681,15 +707,7 @@ document.body.classList.add('is-ready');
     }
 
     if (/(contact|email|phone|team|reach out)/.test(text)) {
-      return 'You can reach the VOHOF Impact team through the contact page on this site or by email at info@vohofimpact.org. For urgent support, please use the crisis resource links provided on the Resources page.';
-    }
-
-    if (/(medical|diagnose|medication|treatment)/.test(text)) {
-      return 'I can share general information and point you toward appropriate community resources, but I am not a clinician and I cannot diagnose conditions or recommend medication. For medical or mental health concerns, please contact a qualified professional or emergency service.';
-    }
-
-    if (/(danger|emergency|suicide|self-harm|violence)/.test(text)) {
-      return 'If someone is in immediate danger or you are in crisis, contact emergency services or a local crisis line now. In the U.S., call or text 988 for the Suicide & Crisis Lifeline, or call 911 for emergency help.';
+      return 'You can reach the VOHOF Impact team through the contact page on this site by email at info@vohofimpact.org or by phone at (312) 953-5151. For urgent support, please use the crisis resource links provided on the Resources page.';
     }
 
     return 'I can help with our mission, programmes, support resources and how to get involved. If you want a specific answer, try asking about Youth Empowerment, recovery support, volunteering, crisis help or contact information.';
@@ -724,6 +742,7 @@ document.body.classList.add('is-ready');
     var response = getReply(userQuestion);
     window.setTimeout(function () {
       addMessage('bot', response);
+      if (response === CRISIS_REPLY) addCrisisLinks();
     }, 350);
   }
 
@@ -767,301 +786,5 @@ document.body.classList.add('is-ready');
   });
 }());
 
-/* ── 13. Cookie consent management ───────────────────────── */
-(function initCookieConsent() {
-  var STORAGE_KEY = 'voices_of_hope_cookie_consent';
-  var consent = {
-    necessary: true,
-    analytics: false,
-    functionality: false,
-    marketing: false,
-    timestamp: null
-  };
-
-  function safeLocalStorageGet() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function safeLocalStorageSet(value) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function getConsent() {
-    var saved = safeLocalStorageGet();
-    if (!saved) return null;
-    return Object.assign({}, consent, saved);
-  }
-
-  function setConsent(nextConsent) {
-    var payload = Object.assign({}, consent, nextConsent, {
-      necessary: true,
-      timestamp: new Date().toISOString()
-    });
-    return safeLocalStorageSet(payload);
-  }
-
-  function showBanner() {
-    var banner = document.getElementById('cookie-banner');
-    if (banner) {
-      banner.hidden = false;
-      banner.classList.remove('hidden');
-      banner.setAttribute('aria-live', 'polite');
-    }
-  }
-
-  function hideBanner() {
-    var banner = document.getElementById('cookie-banner');
-    if (banner) {
-      banner.hidden = true;
-      banner.classList.add('hidden');
-    }
-  }
-
-  function ensureFooterSettingsLink() {
-    var footerLegal = document.querySelector('.footer-legal');
-    if (!footerLegal) return;
-
-    if (footerLegal.querySelector('[data-cookie-settings]')) return;
-
-    var settingsLink = document.createElement('a');
-    settingsLink.href = 'cookie-policy.html';
-    settingsLink.className = 'footer-legal-link';
-    settingsLink.textContent = 'Cookie Settings';
-    settingsLink.setAttribute('data-cookie-settings', 'true');
-    settingsLink.setAttribute('role', 'button');
-    settingsLink.addEventListener('click', function (event) {
-      event.preventDefault();
-      openPreferencesPanel();
-    });
-    footerLegal.appendChild(settingsLink);
-  }
-
-  function ensureCookiePolicyLink() {
-    var legal = document.querySelector('.footer-legal');
-    if (!legal) return;
-
-    var policyLink = legal.querySelector('a[href="cookie-policy.html"]');
-    if (policyLink) return;
-
-    var link = document.createElement('a');
-    link.href = 'cookie-policy.html';
-    link.className = 'footer-legal-link';
-    link.textContent = 'Cookie Policy';
-    legal.insertBefore(link, legal.firstChild);
-  }
-
-  function openPreferencesPanel() {
-    var panel = document.getElementById('cookie-panel');
-    if (!panel) return;
-    panel.hidden = false;
-    panel.classList.add('open');
-    document.body.classList.add('cookie-modal-open');
-  }
-
-  function closePreferencesPanel() {
-    var panel = document.getElementById('cookie-panel');
-    if (!panel) return;
-    panel.hidden = true;
-    panel.classList.remove('open');
-    document.body.classList.remove('cookie-modal-open');
-  }
-
-  function applyToggleState() {
-    var analytics = document.getElementById('cookie-analytics');
-    var functionality = document.getElementById('cookie-functionality');
-    var marketing = document.getElementById('cookie-marketing');
-
-    if (!analytics || !functionality || !marketing) return;
-
-    analytics.checked = Boolean(getConsent() && getConsent().analytics);
-    functionality.checked = Boolean(getConsent() && getConsent().functionality);
-    marketing.checked = Boolean(getConsent() && getConsent().marketing);
-  }
-
-  function renderBannerIfNeeded() {
-    var saved = getConsent();
-    if (!saved) {
-      showBanner();
-      return;
-    }
-    hideBanner();
-  }
-
-  function bindBannerActions() {
-    var banner = document.getElementById('cookie-banner');
-    if (!banner) return;
-
-    var rejectButton = banner.querySelector('[data-cookie-action="reject-all"]');
-    var customizeButton = banner.querySelector('[data-cookie-action="customize"]');
-
-    if (rejectButton) {
-      rejectButton.addEventListener('click', function () {
-        setConsent({ analytics: false, functionality: false, marketing: false });
-        hideBanner();
-        closePreferencesPanel();
-      });
-    }
-
-    if (customizeButton) {
-      customizeButton.addEventListener('click', function () {
-        openPreferencesPanel();
-      });
-    }
-  }
-
-  function bindPanelActions() {
-    var panel = document.getElementById('cookie-panel');
-    if (!panel) return;
-
-    var closeButton = panel.querySelector('[data-cookie-close]');
-    var saveButton = panel.querySelector('[data-cookie-action="save"]');
-    var resetButton = panel.querySelector('[data-cookie-action="reset"]');
-
-    if (closeButton) {
-      closeButton.addEventListener('click', function () {
-        closePreferencesPanel();
-      });
-    }
-
-    if (saveButton) {
-      saveButton.addEventListener('click', function () {
-        var current = getConsent() || consent;
-        var next = {
-          necessary: true,
-          analytics: document.getElementById('cookie-analytics').checked,
-          functionality: document.getElementById('cookie-functionality').checked,
-          marketing: document.getElementById('cookie-marketing').checked
-        };
-
-        setConsent(next);
-        hideBanner();
-        closePreferencesPanel();
-      });
-    }
-
-    if (resetButton) {
-      resetButton.addEventListener('click', function () {
-        document.getElementById('cookie-analytics').checked = false;
-        document.getElementById('cookie-functionality').checked = false;
-        document.getElementById('cookie-marketing').checked = false;
-      });
-    }
-
-    panel.addEventListener('click', function (event) {
-      if (event.target === panel) {
-        closePreferencesPanel();
-      }
-    });
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && panel && !panel.hidden) {
-        closePreferencesPanel();
-      }
-    });
-  }
-
-  function injectCookieBanner() {
-    if (document.getElementById('cookie-banner') || document.getElementById('cookie-panel')) return;
-
-    var banner = document.createElement('div');
-    banner.id = 'cookie-banner';
-    banner.className = 'cookie-banner';
-    banner.hidden = true;
-    banner.innerHTML = [
-      '<div class="cookie-banner-inner">',
-      '  <div class="cookie-banner-copy">',
-      '    <h2>Cookie preferences</h2>',
-      '    <p>This site does not currently run analytics or marketing trackers. Your preference choice is stored in this browser\'s local storage; see the Cookie Policy for details.</p>',
-      '  </div>',
-      '  <div class="cookie-banner-actions">',
-      '    <button class="btn btn-outline-white btn-sm" type="button" data-cookie-action="customize">Customise</button>',
-      '    <button class="btn btn-gold btn-sm" type="button" data-cookie-action="reject-all">Continue with optional services off</button>',
-      '  </div>',
-      '</div>'
-    ].join('');
-
-    document.body.appendChild(banner);
-
-    var panel = document.createElement('div');
-    panel.id = 'cookie-panel';
-    panel.className = 'cookie-panel';
-    panel.hidden = true;
-    panel.innerHTML = [
-      '<div class="cookie-panel-backdrop" aria-hidden="true"></div>',
-      '<div class="cookie-panel-card" role="dialog" aria-modal="true" aria-labelledby="cookie-settings-title">',
-      '  <div class="cookie-panel-header">',
-      '    <div>',
-      '      <p class="eyebrow">Privacy settings</p>',
-      '      <h2 id="cookie-settings-title">Cookie preferences</h2>',
-      '    </div>',
-      '    <button class="cookie-close" type="button" data-cookie-close aria-label="Close cookie settings"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>',
-      '  </div>',
-      '  <div class="cookie-panel-body">',
-      '    <div class="cookie-setting">',
-      '      <div>',
-      '        <strong>Preference record</strong>',
-      '        <p>The site stores your consent choices and timestamp in browser local storage. This is not a cookie and can be cleared in your browser settings.</p>',
-      '      </div>',
-      '      <label class="cookie-toggle">',
-      '        <input type="checkbox" id="cookie-necessary" checked disabled>',
-      '        <span class="toggle-slider" aria-hidden="true"></span>',
-      '      </label>',
-      '    </div>',
-      '    <div class="cookie-setting">',
-      '      <div>',
-      '        <strong>Analytics services (not active)</strong>',
-      '        <p>No analytics service is currently connected. This choice only records your preference; it does not activate a service.</p>',
-      '      </div>',
-      '      <label class="cookie-toggle">',
-      '        <input type="checkbox" id="cookie-analytics">',
-      '        <span class="toggle-slider" aria-hidden="true"></span>',
-      '      </label>',
-      '    </div>',
-      '    <div class="cookie-setting">',
-      '      <div>',
-      '        <strong>Optional functionality services (not active)</strong>',
-      '        <p>No optional functionality service is currently connected. This choice only records your preference; it does not activate a service.</p>',
-      '      </div>',
-      '      <label class="cookie-toggle">',
-      '        <input type="checkbox" id="cookie-functionality">',
-      '        <span class="toggle-slider" aria-hidden="true"></span>',
-      '      </label>',
-      '    </div>',
-      '    <div class="cookie-setting">',
-      '      <div>',
-      '        <strong>Marketing services (not active)</strong>',
-      '        <p>No marketing or campaign-tracking service is currently connected. This choice only records your preference; it does not activate a service.</p>',
-      '      </div>',
-      '      <label class="cookie-toggle">',
-      '        <input type="checkbox" id="cookie-marketing">',
-      '        <span class="toggle-slider" aria-hidden="true"></span>',
-      '      </label>',
-      '    </div>',
-      '  </div>',
-      '  <div class="cookie-panel-footer">',
-      '    <button class="btn btn-outline btn-sm" type="button" data-cookie-action="reset">Reset</button>',
-      '    <button class="btn btn-gold btn-sm" type="button" data-cookie-action="save">Save preferences</button>',
-      '  </div>',
-      '</div>'
-    ].join('');
-
-    document.body.appendChild(panel);
-  }
-
-  injectCookieBanner();
-  bindBannerActions();
-  bindPanelActions();
-  ensureFooterSettingsLink();
-  ensureCookiePolicyLink();
-  applyToggleState();
-  renderBannerIfNeeded();
-}());
+/* ── 13. Clear the old cookie-preference record ───────────── */
+try { localStorage.removeItem('voices_of_hope_cookie_consent'); } catch (e) { /* storage blocked */ }
