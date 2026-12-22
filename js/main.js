@@ -640,11 +640,13 @@ document.body.classList.add('is-ready');
   var CRISIS = /suicid|self.?harm|kill(ing)? (myself|me|himself|herself|themsel\w+|him|her|them)|(hurt|harm|cut)(ting|ing)? (me|myself|himself|herself|themsel\w+)\b|end(ing)? (it|it all|my life|his life|her life|their life)\b|(want|wants|wanted|wanna|going|ready) to die|wanna die|don'?t want to (live|be here|be alive|exist)|can'?t go on|no reason to live|better off (dead|without me)|(take|taking) my (own )?life|overdos|\bo\.?d\.?'?(ed|ing)?\b|too many pills|not breathing|can'?t breathe|unconscious|unresponsive|passed out|won'?t wake|emergency|\bdanger|\b911\b|\b988\b|\bcrisis\b|hotline|help (me )?(right )?now|need help|help me( please)?[.!?]*$|violen|abus(ing|es|ed) me|(hit|hits|hitting|beat|beats|beating|chok\w+) me|\brap(e|ed|ist)\b|attacked|assault|unsafe|not safe/;
   var CRISIS_REPLY = 'If you or someone else is in danger, has overdosed, or may not be safe, call 911 now. If you are thinking about suicide or need to talk to someone, call or text 988 at any time. It is free. This chat is automated and nobody is reading it.';
 
+  // Pinned above the text box, so the buttons stay visible however the chat scrolls.
   function addCrisisLinks() {
-    // Make room so the call buttons are visible on small screens.
-    if (suggestions.length) suggestions[0].parentNode.style.display = 'none';
+    if (document.querySelector('.chat-crisis')) return;
     var row = document.createElement('div');
-    row.className = 'chat-message bot';
+    row.className = 'chat-crisis';
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', 'Emergency contacts');
     [['tel:911', 'Call 911'], ['tel:988', 'Call 988'], ['sms:988', 'Text 988']].forEach(function (item) {
       var link = document.createElement('a');
       link.href = item[0];
@@ -652,8 +654,8 @@ document.body.classList.add('is-ready');
       link.className = 'chat-crisis-link';
       row.appendChild(link);
     });
-    thread.appendChild(row);
-    thread.scrollTop = thread.scrollHeight;
+    form.parentNode.insertBefore(row, form);
+    if (suggestions.length) suggestions[0].parentNode.style.display = 'none';
   }
 
   function getReply(query) {
@@ -743,8 +745,9 @@ document.body.classList.add('is-ready');
 
     var response = getReply(userQuestion);
     window.setTimeout(function () {
-      addMessage('bot', response);
       if (response === CRISIS_REPLY) addCrisisLinks();
+      addMessage('bot', response);
+      if (response === CRISIS_REPLY) thread.lastChild.scrollIntoView({ block: 'nearest', behavior: 'auto' });
     }, 350);
   }
 
