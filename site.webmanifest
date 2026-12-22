@@ -1,11 +1,11 @@
 {
-  "name": "Voices of Hope Outreach Foundation",
-  "short_name": "Voices of Hope",
+  "name": "VOHOF Impact – Voices of Hope Outreach Foundation",
+  "short_name": "VOHOF Impact",
   "description": "Substance abuse prevention, mental health support, and community outreach in Chicago, IL.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#173E2F",
-  "theme_color": "#173E2F",
+  "background_color": "#3A2A66",
+  "theme_color": "#3A2A66",
   "icons": [
     {
       "src": "favicon.svg",

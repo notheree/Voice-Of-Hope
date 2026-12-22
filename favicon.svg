@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" fill="none">
   <!-- Background circle -->
-  <circle cx="25" cy="25" r="25" fill="#0B2D6B"/>
+  <circle cx="25" cy="25" r="25" fill="#3A2A66"/>
   <!-- Pale inner circle -->
-  <circle cx="25" cy="25" r="22" fill="#EBF1FB"/>
+  <circle cx="25" cy="25" r="22" fill="#F2EFF9"/>
   <!-- Sun / gold dot -->
-  <circle cx="25" cy="10" r="3" fill="#E8972C"/>
+  <circle cx="25" cy="10" r="3" fill="#DDAA4C"/>
   <!-- Head -->
-  <circle cx="25" cy="19.5" r="4" fill="#2A7A4C"/>
+  <circle cx="25" cy="19.5" r="4" fill="#6B52A8"/>
   <!-- Arms raised outward -->
-  <path d="M15 17 Q19.5 22.5 25 23.5 Q30.5 22.5 35 17" stroke="#0B2D6B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M15 17 Q19.5 22.5 25 23.5 Q30.5 22.5 35 17" stroke="#3A2A66" stroke-width="2.5" stroke-linecap="round" fill="none"/>
   <!-- Body -->
-  <line x1="25" y1="23.5" x2="25" y2="34" stroke="#0B2D6B" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="25" y1="23.5" x2="25" y2="34" stroke="#3A2A66" stroke-width="2.5" stroke-linecap="round"/>
   <!-- Legs -->
-  <line x1="25" y1="34" x2="19" y2="43" stroke="#0B2D6B" stroke-width="2.5" stroke-linecap="round"/>
-  <line x1="25" y1="34" x2="31" y2="43" stroke="#0B2D6B" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="25" y1="34" x2="19" y2="43" stroke="#3A2A66" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="25" y1="34" x2="31" y2="43" stroke="#3A2A66" stroke-width="2.5" stroke-linecap="round"/>
   <!-- Leaves -->
-  <path d="M10 38 Q7 30 14 28 Q16 35 10 38Z" fill="#2A7A4C"/>
-  <path d="M40 38 Q43 30 36 28 Q34 35 40 38Z" fill="#2A7A4C"/>
+  <path d="M10 38 Q7 30 14 28 Q16 35 10 38Z" fill="#6B52A8"/>
+  <path d="M40 38 Q43 30 36 28 Q34 35 40 38Z" fill="#6B52A8"/>
 </svg>

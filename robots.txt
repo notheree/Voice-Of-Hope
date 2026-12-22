@@ -5,4 +5,4 @@ Allow: /
 Disallow: /privacy
 
 # Sitemap location
-Sitemap: https://voicesofhopeoutreach.org/sitemap.xml
+Sitemap: https://vohofimpact.org/sitemap.xml
