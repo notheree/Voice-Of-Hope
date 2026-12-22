@@ -2381,7 +2381,7 @@ em { font-style: italic; }
   max-width: 38ch;
 }
 
-.footer-501c3 {
+.footer-org {
   font-size: var(--text-xs);
   color: rgba(255,255,255,0.35);
   line-height: 1.55;
@@ -4049,3 +4049,5 @@ body.mobile-menu-open {
 .home-page .site-header.scrolled .header-actions .btn-emergency { color: #17191A; }
 .program-feature-number { color: #8A6116; }
 .section-eyebrow--white { color: var(--vohof-gold); }
+
+.form-unavailable .btn { max-width: 100%; margin-bottom: var(--space-2); text-decoration: none; }
